@@ -2,27 +2,129 @@
 <html lang="en">
 
 <head>
-  <!-- Metadata -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Page Title</title>
-
-  <!-- Google Fonts -->
+  <title>Understanding Variables</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400;1,600&display=swap"
     rel="stylesheet">
-
-  <!-- CSS -->
   <link rel="stylesheet" href="../css/widget-page.css">
+  <style>
+    .box { background: linear-gradient(135deg, #667eea, #764ba2); border: 3px solid #4c51bf; 
+           border-radius: 1em; padding: 2em; margin: 1.5em 0; min-height: 90px; display: flex; 
+           align-items: center; justify-content: center; }
+    .val { font-size: 2.5em; font-weight: 600; color: white; }
+    .val.empty::before { content: "?"; opacity: 0.3; }
+    input { width: 100%; padding: 0.75em; font-size: 1.1em; border: 2px solid var(--neutral-100); 
+            border-radius: 0.5em; margin: 1em 0; font-family: 'Poppins', sans-serif; }
+    .btns { display: flex; gap: 1em; margin: 1em 0; }
+    .btn { flex: 1; padding: 0.75em; font-size: 1em; font-weight: 600; border: none; 
+           border-radius: 0.5em; cursor: pointer; font-family: 'Poppins', sans-serif; }
+    .btn-store { background: #48bb78; color: white; }
+    .btn-change { background: #ed8936; color: white; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .msg { margin: 1em 0; padding: 1em; border-radius: 0.5em; background: #c6f6d5; 
+           color: #22543d; font-weight: 500; text-align: center; display: none; }
+  </style>
 </head>
 
 <body>
+  <div class="column column-md">
+    <section>
+      <div class="text">
+        <h1>What is a Variable?</h1>
+        <p>A <b>variable</b> is like a storage box in your computer's memory. You can put information in it and change it anytime!</p>
+      </div>
+      <button class="button-semantic button-primary button-continue">
+        <span class="button-text">Continue</span>
+        <svg class="button-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 8L14.59 6.59L9 12.17V0H7V12.17L1.42 6.58L0 8L8 16L16 8Z" fill="white" />
+        </svg>
+      </button>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>Try It Yourself!</h2>
+        <p>Store and change values in your variable box below:</p>
+      </div>
+      
+      <div class="box">
+        <div class="val empty" id="val"></div>
+      </div>
+      
+      <input type="text" id="inp" placeholder="Type your name or a number..." maxlength="30" />
+      
+      <div class="btns">
+        <button class="btn btn-store" id="store" disabled>Store Value</button>
+        <button class="btn btn-change" id="change" disabled>Change Value</button>
+      </div>
+      
+      <div class="msg" id="msg"></div>
+
+      <button class="button-semantic button-primary button-continue">
+        <span class="button-text">Continue</span>
+        <svg class="button-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 8L14.59 6.59L9 12.17V0H7V12.17L1.42 6.58L0 8L8 16L16 8Z" fill="white" />
+        </svg>
+      </button>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>Why Variables Matter</h2>
+        <p>Variables help programs <b>remember</b> information (like your game score), <b>update</b> it (when you earn points), and <b>use</b> it later (to display on screen).</p>
+      </div>
+    </section>
+  </div>
+
   <script type="module">
     import { WidgetPage } from "../js/WidgetPage.js";
 
     document.addEventListener("DOMContentLoaded", () => {
-      const widgetPage = new WidgetPage("widget-page-template", document.body);
+      const widgetPage = new WidgetPage("variable-widget-page", document.body);
+      
+      const val = document.getElementById('val');
+      const inp = document.getElementById('inp');
+      const store = document.getElementById('store');
+      const change = document.getElementById('change');
+      const msg = document.getElementById('msg');
+      
+      let current = '', hasStored = false;
+
+      const update = () => {
+        const v = inp.value.trim();
+        store.disabled = hasStored || !v;
+        change.disabled = !hasStored || !v || v === current;
+      };
+
+      store.onclick = () => {
+        current = inp.value.trim();
+        if (current) {
+          hasStored = true;
+          val.textContent = current;
+          val.classList.remove('empty');
+          msg.textContent = `✓ You stored "${current}" in your variable!`;
+          msg.style.display = 'block';
+          update();
+        }
+      };
+
+      change.onclick = () => {
+        const old = current;
+        current = inp.value.trim();
+        if (current && current !== old) {
+          val.textContent = current;
+          msg.textContent = `✓ Changed from "${old}" to "${current}"!`;
+          msg.style.display = 'block';
+          update();
+        }
+      };
+
+      inp.oninput = update;
     });
   </script>
 </body>
